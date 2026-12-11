@@ -44,7 +44,7 @@ author:
       - id: ucsb-esp
         name: Environmental Studies Program, University of California, Santa Barbara
 abstract: |
-  Paleoindian sites are exceedingly rare, which limits our ability to train predictive models capable of identifying unknown site locations, or inferential models capable of accounting for the factors that drove past settlement decisions. To overcome these limitations, we propose a comparative machine learning approximation to mixed effects models: a Random Forest classification with an interaction term to account for differences in the spatial patterning of Paleoindian and Archaic sites, and down-sampling of background locations to account for class imbalance. As a test case, we apply this framework to Paleoindian sites in Grass Valley, Nevada, a well-studied locale in the Central Great Basin. Input features include travel time to resource-rich areas and a spatial basis function to account for residual spatial autocorrelation. Versions of the model are built with increasing complexity and tested using leave-one-out cross validation. Results indicate that Paleoindian settlements focused on pluvial lake habitats, especially at the intersection of waterways, while later Archaic settlements were more dispersed. In addition to having decent predictive power, results point to research that promises to open up untapped data for modeling the initial settlement of North America.
+  Paleoindian sites are exceedingly rare, limiting our ability to train predictive models that identify unknown site locations or inferential models that explain past settlement decisions. To overcome this, we propose a comparative machine learning approximation to mixed effects models: a Random Forest classification with an interaction term to capture differences in Paleoindian and Archaic spatial patterning, and down-sampling of background locations to address class imbalance. As a test case, we apply this framework to Grass Valley, Nevada, a well-studied locale in the Central Great Basin. Input features include travel time to resource-rich areas and a spatial basis function for residual spatial autocorrelation. Models of increasing complexity are tested using leave-one-out cross validation. Results indicate that Paleoindian settlements concentrate near pluvial lake habitats, especially where streams meet the shoreline, while Archaic settlements are more dispersed. These results identify stream–wetland intersections as focal points of early settlement and illustrate how comparative models can draw on the much larger Archaic record to study rare Paleoindian sites. 
 keywords:
   - Comparative Analysis
   - Random Forest
@@ -232,12 +232,55 @@ from 2016 to 2018. This fieldwork was guided by a predictive model based on soil
 and geomorphological data. The model did not directly predict Paleoindian site
 occurrences, but rather identified landforms dating to the Terminal Pleistocene
 and Early Holocene that would have been near wetland habitats. Field research
-involved systematic survey of targeted locations, followed by testing of
-selected sites. In total, four new Paleoindian sites were identified. Two
-Paleoindian sites are excluded from this analysis, however, as they occur at the
-extreme south end of the watershed and thus fall outside the project area. The
-resulting dataset contains 14 Paleoindian sites and 123 Archaic sites, as shown
-in @fig-overview-map.
+involved systematic survey of targeted locations, followed by testing of 
+selected sites. We also surveyed areas deemed unlikely to include Paleoindian 
+sites as a control on our sampling. In total, four new Paleoindian sites were 
+identified. Two Paleoindian sites are excluded from this analysis, however, as 
+they occur at the extreme south end of the watershed and thus fall outside the 
+project area. The resulting dataset contains 14 Paleoindian sites and 123 
+Archaic sites, as shown in @fig-overview-map. @tbl-sites describes the evidence 
+for Paleoindian components at each site, which is mostly based on the presence 
+of Western Stemmed Tradition (WST) points, but also includes some Great Basin 
+Concave Base (GBCB) points.
+
+::: {#tbl-sites .list-table aligns="l,l"}
+- - Site
+  - Evidence
+- - 26LA0781 
+  - 28 WST points and several fragments, including 3 Haskett, 17 Cougar Moutain, 
+    1 Parman, 4 Windust, and 3 Lake Mojave points. 1 GBCB.
+- - 26LA0789 
+  - 2 WST points and several fragments, including 1 Cougar Mountain and 1 Silver 
+    Lake.
+- - 26LA1029
+  - 1 Black Rock Concave Base projectile point.
+- - 26LA2082
+  - 1 Cougar Mountain WST.
+- - 26LA2103
+  - 1 paleo point.
+- - 26LA4405
+  - 4 WST points and several fragments, including 2 Haskett and 2 Cougar
+    Mountain.
+- - 26LA4423
+  - 1 GBCB point.
+- - 26LA4434
+  - 4 WST points and several fragments, including 2 Cougar Mountain, 1 Parman,
+    and 1 Lake Mojave. 4 GBCB points.
+- - 26LA4442
+  - 1 GBCB point.
+- - 26LA8329
+  - 1 Cougar Mountain WST.
+- - 26LA8330
+  - 1 Parman WST and 1 crescent.
+- - 26LA8331
+  - 1 Haskett WST.
+- - 26LA8332
+  - 3 WST points, including 2 Haskett and 1 Cougar Mountain.
+- - 26LA8333
+  - professional judgment
+
+Evidence for Paleoindian components at each site.
+:::
 
 ## Environmental covariates
 
@@ -481,20 +524,32 @@ site as a function of a focal covariate.
 # Discussion
 
 Our results offer tentative support for the hypothesis that Paleoindian
-populations tended to favor marsh habitats near pluvial lake shorelines and that
-later Archaic populations tended to spread farther afield, mostly on the slopes
-of adjacent ranges [@allgaier2023]. We interpret this difference as an adaptive
-response to climate change which reduced the most suitable habitats for later
-Archaic populations, thus corroborating a widely held view in Great Basin
-archaeology regarding Paleoindian settlement [@grayson2011; @duke2014;
-@allgaier2023] and adding further support to nearby analyses in Railroad Valley
-[@elston2014] and Long Valley [@jones1996; @huckleberry2001]. It also adds to
-the finding in Long Valley that streams feeding into wetlands were an important
-draw for Paleoindian populations.
+populations favored marsh habitats near pluvial lake shorelines, while later 
+Archaic populations spread farther afield, mostly on the slopes of adjacent 
+ranges [@allgaier2023]. We interpret this difference as an adaptive
+response to climate change that reduced the extent of the most productive 
+habitats available to later Archaic populations, thus corroborating a widely 
+held view in Great Basin archaeology regarding Paleoindian settlement 
+[@grayson2011; @duke2014; @allgaier2023] and adding further support to nearby 
+analyses in Railroad Valley [@elston2014] and Long Valley [@jones1996; 
+@huckleberry2001]. However, the Paleoindian and Archaic
+periods together span several millennia, over which population density,
+mobility, subsistence, and land use all changed, as did the processes governing
+site formation, preservation, and archaeological visibility. Paleoindian
+deposits on stable relict gravel bars, for example, may simply be more visible
+than contemporaneous deposits buried in alluvial fans. The temporal overlap of
+some WST point types with the Early Archaic further blurs the boundary between
+our two samples. The spatial differences documented here are therefore 
+consistent with a settlement response to changing resource distributions, but 
+they do not by themselves demonstrate that environmental change alone caused 
+those differences.
 
-In fact, we suggest that the most productive marshes were probably at the inlets
-on the north and south sides of the Pleistocene lake, where most of the known
-sites tend to cluster. For instance, the Callahan Creek delta in the south of
+The most distinctive result of this analysis is that the relative likelihood of
+Paleoindian presence peaks where streams intersect the modeled shoreline, rather
+than along the shoreline generally. This suggests that early settlement focused
+on particular high-productivity areas within the wetland system, most likely the
+inlets on the north and south sides of the Pleistocene lake, where most of the
+known sites cluster. For instance, the Callahan Creek delta in the south of
 the valley was most likely the largest and best watered during the terminal
 Pleistocene, receiving water from both the Toiyabe range to the west and the
 Simpson Park range to the east. If we had a better way of estimating the extents
@@ -585,17 +640,17 @@ probability of Paleoindian presence, lighter areas lower probability of
 Paleoindian presence.
 :::
 
-GBF points are not technically "Clovis" points, at least not in their
-morphometric properties [@beck2019; @beck2007]. Still, they are Clovis-like in
-their manufacture and likely function, so they are thought to represent the
-introduction of Clovis people or Clovis technology (or something descended from
-those) into the Great Basin, probably from the Great Plains or Southwest, where
-classic Clovis-type points are more often found [@beck2019; @beck2024;
-@jones2024]. WST points are harder to pin down. While they are often found
-co-occurring with GBF points around Pleistocene marshes, their spatial
-distribution is much wider than that of GBF points [@basgall2000; @eerkens2007].
-Recent evidence from sites like Paisley Caves [@jenkins2012] also suggests that
-WST points entered the Great Basin around the same time Clovis technology
+Whether GBF points should be considered "Clovis" points depends largely on how
+much variation one allows within Clovis [@beck2019; @beck2007]. Regardless, they
+are Clovis-like in their manufacture and likely function, so they are thought
+to represent the introduction of Clovis people or Clovis technology (or
+something descended from those) into the Great Basin, probably from the Great 
+Plains or Southwest, where Clovis points are more often found [@beck2019; 
+@beck2024; @jones2024]. WST points are harder to pin down. While they are often 
+found co-occurring with GBF points around Pleistocene marshes, their spatial 
+distribution is much wider than that of GBF points [@basgall2000; @eerkens2007]. 
+Recent evidence from sites like Paisley Caves [@jenkins2012] also suggests that 
+WST points entered the Great Basin around the same time Clovis technology 
 emerged on the Great Plains [@beck2019; @smith2020].
 
 On the basis of this evidence, @beck2010 have argued that individuals
@@ -621,10 +676,11 @@ Side-notched, Gatecliff, and Elko points [@thomas1981; @thomas2013]. We would,
 in effect, follow the spread of these types back through time to form
 expectations about the timing and location of older WST and GBF points based on
 their distributions across various environmental parameters like cost-distance
-to Pleistocene lakes within the Great Basin [@allgaier2023]. In theory, this
-would allow us to reconstruct the directions of movement of WST and GBF points
-and to answer questions about the origins of those points, or at the very least,
-to determine from what direction they entered the Great Basin.
+to Pleistocene lakes within the Great Basin [@allgaier2023]. Applied at a 
+regional scale, this approach could help form expectations about where older WST 
+and GBF sites are most likely to be found, though questions about the origins of 
+these technologies would require far larger and better-dated samples than the 
+Grass Valley analysis provides.
 
 This could likely be achieved with existing data, too, particularly with data
 provided by @thomas2013. In fact, those data would seemingly allow us to
